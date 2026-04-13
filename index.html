@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Aluno - Grupo Regionart Capoeira</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="img/logo-Ponte.png" alt="Logo Regionart Capoeira">
+    </div>
+    <h1>Cadastro de Aluno(a)</h1>
+    <form id="cadastroForm">
+      <label>Nome:</label>
+      <input type="text" name="nome" required>
+      <label>CPF:</label>
+      <input type="text" name="cpf" required placeholder="000.000.000-00">
+      
+      <label>Contato:</label>
+      <input type="text" name="contato" required placeholder="(81) 99999-9999">
+      <label>Endereço:</label>
+      <input type="text" name="endereco" required>
+      <label>Tipo Sanguíneo:</label>
+      <select name="tipoSanguineo" required>
+        <option value="">Selecione...</option>
+        <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+      </select>
+      <label>Tem algum problema de saúde?</label>
+      <select name="problemaSaude" required>
+        <option value="">Selecione...</option>
+        <option>Não</option><option>Sim</option>
+      </select>
+      <label>Toma algum remédio?</label>
+      <select name="tomaRemedio" required>
+        <option value="">Selecione...</option>
+        <option>Não</option><option>Sim</option>
+      </select>
+      <label>Núcleo:</label>
+      <input type="text" name="nucleo" required placeholder="Ex: Cabo">
+      <label>Data:</label>
+      <input type="date" name="data" required>
+      <label>Responsável:</label>
+      <input type="text" name="responsavel" required>
+      <button type="submit">Enviar Cadastro</button>
+    </form>
+    <div class="success" id="msgSucesso">✅ Cadastro enviado com sucesso!</div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
