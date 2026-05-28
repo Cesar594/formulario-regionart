@@ -1,141 +1,209 @@
+/* ==========================================================================
+   Cadastro de Aluno - Grupo Regionart Capoeira
+   Estilo Geral e Responsividade Completamente Otimizados
+   ========================================================================== */
+
+/* 1. Reset Universal e Ajuste de Caixa */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Corpo da Página (Background e Alinhamento) */
 body {
   font-family: "Poppins", sans-serif;
   background: linear-gradient(135deg, #007a33, #fdd835);
   min-height: 100vh;
-  margin: 0;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   padding: 40px 15px;
 }
 
+/* 3. Contêiner Principal do Formulário */
 .container {
-  background: #fff;
+  background: #ffffff;
   width: 100%;
-  max-width: 800px;
+  max-width: 600px; /* Largura ideal para leitura e preenchimento em qualquer tela */
   border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  padding: 35px 30px;
   transition: all 0.3s ease;
 }
 
+/* 4. Logotipo */
 .logo {
   display: flex;
   justify-content: center;
-  margin-bottom: 15px;
+  margin-bottom: 20px;
 }
 
 .logo img {
-  width: 150px;
+  width: 140px;
   height: auto;
   border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
+/* 5. Títulos e Elementos de Texto */
 h1 {
   text-align: center;
   color: #007a33;
-  font-size: 1.6em;
+  font-size: 1.7em;
   margin-bottom: 25px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 form {
   display: grid;
-  gap: 15px;
+  gap: 16px;
 }
 
 label {
   font-weight: 600;
-  color: #333;
+  color: #2c3e50;
+  font-size: 0.95em;
+  margin-bottom: -6px; /* Aproxima sutilmente a etiqueta do campo correspondente */
 }
 
+/* 6. Inputs, Selects e Campos de Texto */
 input,
 select,
 textarea {
   width: 100%;
-  padding: 10px;
+  padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1.5px solid #e0e0e0;
   font-size: 1em;
+  font-family: "Poppins", sans-serif;
+  color: #333333;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #007a33;
+  box-shadow: 0 0 0 3px rgba(0, 122, 51, 0.15);
+}
+
+/* Placeholder sutil */
+input::placeholder {
+  color: #a0a0a0;
+}
+
+/* 7. Ajuste Exclusivo e Harmonioso para Campos de Seleção (Setas) */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+  /* Seta em formato SVG moderno (cor cinza escuro #666666) */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  
+  /* Posicionamento elegante: 16px distante da borda direita e centralizado verticalmente */
+  background-position: right 16px center;
+  background-size: 16px;
+  
+  /* Padding extra à direita para garantir que o texto longo nunca sobreponha o ícone */
+  padding-right: 42px;
+  cursor: pointer;
+}
+
+/* IE11 fix para remover seta padrão */
+select::-ms-expand {
+  display: none;
+}
+
+/* 8. Botão de Envio */
 button {
   background-color: #007a33;
-  color: #fff;
-  padding: 12px;
-  font-size: 1em;
+  color: #ffffff;
+  padding: 14px;
+  font-size: 1.1em;
   font-weight: 600;
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 12px;
+  box-shadow: 0 4px 12px rgba(0, 122, 51, 0.2);
 }
 
 button:hover {
   background-color: #045d26;
 }
 
-.success {
-  text-align: center;
-  background: #c8e6c9;
-  color: #1b5e20;
-  padding: 10px;
-  border-radius: 8px;
-  display: none;
-  margin-top: 10px;
+button:active {
+  transform: scale(0.99);
 }
 
-/* 📱 Responsividade */
+/* 9. Mensagem de Sucesso */
+.success {
+  text-align: center;
+  background: #e8f5e9;
+  color: #1b5e20;
+  border: 1px solid #c8e6c9;
+  padding: 12px;
+  border-radius: 8px;
+  display: none;
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   10. Media Queries - Adaptação Fina e Fluida para Todas as Telas
+   ========================================================================== */
+
+/* 💻 Telas Médias e Tablets (Largura até 768px) */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 30px 15px;
+  }
+  
+  .container {
+    padding: 30px 24px;
+  }
+}
+
+/* 📱 Smartphones e Telas Pequenas (Largura até 480px) */
 @media screen and (max-width: 480px) {
   body {
-    padding: 20px 10px;
+    padding: 15px 10px;
   }
 
   .container {
-    padding: 20px;
-    border-radius: 12px;
+    padding: 22px 18px;
+    border-radius: 14px;
   }
 
   .logo img {
-    width: 120px;
+    width: 110px;
   }
 
   h1 {
-    font-size: 1.3em;
+    font-size: 1.4em;
+    margin-bottom: 20px;
   }
 
   label {
-    font-size: 0.95em;
+    font-size: 0.9em;
   }
 
   input,
   select,
   textarea {
+    padding: 11px 12px;
     font-size: 0.95em;
-    padding: 9px;
   }
 
   button {
-    font-size: 0.95em;
-    padding: 10px;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .container {
-    padding: 15px;
-    border-radius: 10px;
-  }
-
-  .logo img {
-    width: 100px;
-  }
-
-  h1 {
-    font-size: 1.2em;
-  }
-
-  button {
-    font-size: 0.9em;
-    padding: 9px;
+    font-size: 1em;
+    padding: 12px;
+    margin-top: 8px;
   }
 }
